@@ -1,0 +1,90 @@
+{
+  "_comment": "Autonomous Precision Landing Configuration",
+  "_description": "Copy this file to config.json and adjust parameters for your setup",
+  
+  "control": {
+    "opt_control_method": "lqr",
+    "det_control_method": "lqr",
+    "mass": 2.5,
+    "lqr_max_pwm": 400,
+    "lqr_max_ctrl": 30
+  },
+  
+  "pid_tuning": {
+    "opt_pos_pid": [0.3, 0.0, 0.0],
+    "opt_speed_pid": [2.0, 0.0, 1.0],
+    "det_pos_pid": [0.3, 0.0, 0.0],
+    "det_speed_pid": [2.0, 0.0, 1.0],
+    "heading_pid": [4.0, 0.1, 0.0],
+    "yaw_pid_limit": 150
+  },
+  
+  "lqr_tuning": {
+    "Q_opt": [32.0, 12.0],
+    "R_opt": 10,
+    "Q_det": [35.0, 12.0],
+    "R_det": 7,
+    "det_configs": {
+      "[0,30]": {
+        "Q_det": [65.0, 8.0],
+        "R_det": 12
+      },
+      "[30,50]": {
+        "Q_det": [65.0, 15.0],
+        "R_det": 12
+      },
+      "[50,80]": {
+        "Q_det": [70.0, 17.0],
+        "R_det": 23
+      }
+    }
+  },
+  
+  "stability": {
+    "opt_stability_range": 1,
+    "det_stability_range": 1,
+    "ki_opt": 0.03,
+    "ki_det": 0.1
+  },
+  
+  "flight": {
+    "takeoff_altitude": 80,
+    "descent_rate": -600,
+    "max_velocity": 200
+  },
+  
+  "altitude_compensation": {
+    "hor": 0.00228,
+    "vert": 0.00161
+  },
+  
+  "camera": {
+    "index": 0,
+    "resolution": [640, 480],
+    "fps": 30,
+    "calibration_file": "calibration/camera_matrix.npz"
+  },
+  
+  "detection": {
+    "model": "yolov5s",
+    "confidence_threshold": 0.7,
+    "nms_threshold": 0.45,
+    "min_confirm_frames": 4,
+    "max_missed_frames": 4,
+    "position_threshold": 70,
+    "size_threshold": 0.4
+  },
+  
+  "serial": {
+    "baud_rate": 250000,
+    "port": "auto",
+    "timeout": 1
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "console": true,
+    "file": true,
+    "directory": "logs"
+  }
+}
